@@ -9,6 +9,8 @@
 | `session_token`   | string    | not null, indexed, unique |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
+* index on `email, unique: true`
+* index on `session_token, unique: true`
 
 ## `carts`
 | column name       | data type | details                   |
@@ -18,6 +20,7 @@
 | `items`           | blob      |                           |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
+* index on `User_id, unique: true`
 
 ##  `products`
 | column name    | data type | details                   |
@@ -34,6 +37,8 @@
 | `instructions` | text      | not null                  |
 | `created_at`   | datetime  | not null                  |
 | `updated_at`   | datetime  | not null                  |
+* index on `name, unique: true`
+* index on `category, unique: true`
 
 ## `reviews`
 | column name   | data type | details               |
@@ -50,6 +55,8 @@
 | `recommend`   | boolean   | not null              |
 | `created_at`  | datetime  | not null              |
 | `updated_at`  | datetime  | not null              |
+* index on `user_id`
+* index on `product)id`
 
 ## orders
 | column name       | data type | details                   |
@@ -64,6 +71,8 @@
 | `products`        | blob      | not null                  |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
+* index on `user_id`
+* index on `tracking_number, unique: true`
 
 ## payments
 | column name       | data type | details                   |
@@ -75,3 +84,7 @@
 | `expiration_date` | datetime  | not null                  |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
+* index on `user_id`
+* index on `expiration_date, unique: true`
+
+
