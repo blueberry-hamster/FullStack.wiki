@@ -15,7 +15,7 @@
 |-------------------|-----------|---------------------------|
 | `id`              | integer   | not null, primary key     |
 | `user_id`         | string    | not null, indexed, unique |
-| `items`           | blob      | not null, indexed, unique |
+| `items`           | blob      |                           |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
 
