@@ -14,7 +14,7 @@
 | column name       | data type | details                   |
 |-------------------|-----------|---------------------------|
 | `id`              | integer   | not null, primary key     |
-| `user_id`         | string    | not null, indexed, unique |
+| `user_id`         | string    | not null, indexed, unique, foreign_key|
 | `items`           | blob      |                           |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
@@ -25,7 +25,7 @@
 | `id`           | integer   | not null, primary key     |
 | `name`         | string    | not null, indexed, unique |
 | `promotion`    | blob      | not null                  |
-| `category`     | string    | not null                  |
+| `category`     | string    | not null, indexed         |
 | `tags`         | blob      | not null                  |
 | `description`  | text      | not null                  |
 | `variations`   | blob      |                           |
@@ -39,10 +39,10 @@
 | column name   | data type | details               |
 |---------------|-----------|-----------------------|
 | `id`          | integer   | not null, primary key |
-| `user_id`     | string    | not null              |
+| `user_id`     | string    | not null, indexed, foreign_key |
 | `title`       | string    | not null              |
 | `body`        | string    | not null              |
-| `product_id`  | string    | not null              |
+| `product_id`  | string    | not null, indexed, foreign_key |
 | `description` | text      | not null              |
 | `skin_type`   | string    | not null              |
 | `skin_shade`  | string    | not null              |
@@ -55,7 +55,7 @@
 | column name       | data type | details                   |
 |-------------------|-----------|---------------------------|
 | `order_number`    | integer   | not null, primary key     |
-| `user_id`         | string    | not null                  |
+| `user_id`         | string    | not null, indexed, foreign_key|
 | `total`           | integer   | not null                  |
 | `tracking_number` | string    | not null, unique, indexed |
 | `status`          | string    | not null                  |
@@ -69,7 +69,7 @@
 | column name       | data type | details                   |
 |-------------------|-----------|---------------------------|
 | `id`              | integer   | not null, primary key     |
-| `user_id`         | string    | not null                  |
+| `user_id`         | string    | not null, indexed, foreign_key     |
 | `type`            | string    | not null                  |
 | `number`          | integer   | not null, unique, indexed |
 | `expiration_date` | datetime  | not null                  |
