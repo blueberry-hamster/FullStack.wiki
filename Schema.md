@@ -21,6 +21,7 @@
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
 * index on `User_id, unique: true`
+* `author_id` references `users`
 
 ##  `products`
 | column name    | data type | details                   |
@@ -57,6 +58,8 @@
 | `updated_at`  | datetime  | not null              |
 * index on `user_id`
 * index on `product)id`
+* `author_id` references `users`
+* `product_id` references `products`
 
 ## orders
 | column name       | data type | details                   |
@@ -86,5 +89,6 @@
 | `updated_at`      | datetime  | not null                  |
 * index on `user_id`
 * index on `expiration_date, unique: true`
+* `author_id` references `users`
 
 
