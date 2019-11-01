@@ -3,7 +3,8 @@
 | column name       | data type | details                   |
 |-------------------|-----------|---------------------------|
 | `id`              | integer   | not null, primary key     |
-| `full_name`       | string    | not null                  |
+| `first_name`      | string    |                           |
+| `last_name`       | string    |                           |
 | `email`           | string    | not null, indexed, unique |
 | `password_digest` | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
@@ -17,10 +18,9 @@
 |-------------------|-----------|---------------------------|
 | `id`              | integer   | not null, primary key     |
 | `user_id`         | string    | not null, indexed, unique, foreign_key|
-| `items`           | blob      |                           |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
-* index on `User_id, unique: true`
+* index on `user_id, unique: true`
 * `author_id` references `users`
 
 ##  `products`
@@ -28,18 +28,50 @@
 |----------------|-----------|---------------------------|
 | `id`           | integer   | not null, primary key     |
 | `name`         | string    | not null, indexed, unique |
-| `promotion`    | blob      | not null                  |
 | `category`     | string    | not null, indexed         |
-| `tags`         | blob      | not null                  |
 | `description`  | text      | not null                  |
 | `variations`   | blob      |                           |
 | `ingredients`  | blob      | not null                  |
-| `awards`       | blob      |                           |
 | `instructions` | text      | not null                  |
 | `created_at`   | datetime  | not null                  |
 | `updated_at`   | datetime  | not null                  |
 * index on `name, unique: true`
 * index on `category, unique: true`
+
+## `carts-products`
+| column name       | data type | details                   |
+|-------------------|-----------|---------------------------|
+| `id`              | integer   | not null, primary key     |
+| `user_id`         | string    | not null, indexed, foreign_key|
+| `cart_id`         | string    | not null, indexed, foreign_key|
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
+* index on `user_id`
+* `user_id` references `user`
+* index on `cart_id`
+* `cart_id` references `carts`
+
+## `product-tags`
+| column name       | data type | details                   |
+|-------------------|-----------|---------------------------|
+| `id`              | integer   | not null, primary key     |
+| `product_id`      | string    | not null, indexed, foreign_key|
+| `description`     | string    | not null                  |
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
+* index on `product_id`
+* `product_id` references `products`
+
+## `product-promotions`
+| column name       | data type | details                   |
+|-------------------|-----------|---------------------------|
+| `id`              | integer   | not null, primary key     |
+| `product_id`      | string    | not null, indexed, foreign_key|
+| `description`     | string    | not null                  |
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
+* index on `product_id`
+* `product_id` references `products`
 
 ## `reviews`
 | column name   | data type | details               |
