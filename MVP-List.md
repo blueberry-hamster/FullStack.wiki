@@ -10,15 +10,15 @@ Glossier is a beautiful, sleek, and functional ecommerce site.
 * Users can use a demo login to try the site
 * Users can't use certain features without logging in (viewing order history)
 
-### 3. Carts
-* Users can have a cart
-* Users can add/remove items from the cart
-* Users can checkout with the cart 
-
-### 4. Products
+### 3. Products
 * Products are shown in their category page
 * Products have a show page
 * Products have a _quickview_ on the index
+
+### 4. Carts
+* Users can have a cart
+* Users can add/remove items from the cart
+* Users can checkout with the cart 
 
 ### 5. Orders
 * Users can make orders when checking out with their cart
