@@ -43,52 +43,7 @@ ___
 * `product_frame_id` references `product_frames`
 
 ___
-
-
-## `product-sizes`
-| column name       | data type | details                   |
-|-------------------|-----------|---------------------------|
-| `id`              | integer   | not null, primary key     |
-| `product_id`      | string    | not null, indexed, unique, foreign_key|
-| `imperial`        | string    | not null, indexed, unique |
-| `metric`          | string    | not null                  |
-| `created_at`      | datetime  | not null                  |
-| `updated_at`      | datetime  | not null                  |
-* index on `product_id, unique: true`
-* index on `imperial, unique: true`
-* `product_id` references `products`
-
-## `product-categories`
-| column name       | data type | details                   |
-|-------------------|-----------|---------------------------|
-| `id`              | integer   | not null, primary key     |
-| `product_id`      | string    | not null, indexed, unique, foreign_key|
-| `name`            | string    | not null                  |
-| `created_at`      | datetime  | not null                  |
-| `updated_at`      | datetime  | not null                  |
-* index on `product_id, unique: true`
-* `product_id` references `products`
-
-## `product-tags`
-| column name       | data type | details                   |
-|-------------------|-----------|---------------------------|
-| `id`              | integer   | not null, primary key     |
-| `product_id`      | string    | not null, indexed, foreign_key|
-| `description`     | string    | not null                  |
-| `created_at`      | datetime  | not null                  |
-| `updated_at`      | datetime  | not null                  |
-* index on `product_id`
-* `product_id` references `products`
-
-## `product-promotions`
-| column name       | data type | details                   |
-|-------------------|-----------|---------------------------|
-| `id`              | integer   | not null, primary key     |
-| `product_id`      | string    | not null, indexed, foreign_key|
-| `description`     | string    | not null                  |
-| `created_at`      | datetime  | not null                  |
-| `updated_at`      | datetime  | not null                  |
-* index on `product_id`
+### One to One
 
 ## `product-descriptions`
 | column name       | data type | details                   |
@@ -98,18 +53,6 @@ ___
 | `title`           | string    | not null                  |
 | `body`            | string    | not null                  |
 | `notes`           | string    | not null                  |
-| `created_at`      | datetime  | not null                  |
-| `updated_at`      | datetime  | not null                  |
-* index on `product_id, unique: true`
-* `product_id` references `products`
-
-## `product-ingredients`
-| column name       | data type | details                   |
-|-------------------|-----------|---------------------------|
-| `id`              | integer   | not null, primary key     |
-| `product_id`      | string    | not null, indexed, foreign_key|
-| `title`           | string    | not null                  |
-| `body`            | string    | not null                  |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
 * index on `product_id, unique: true`
@@ -125,6 +68,56 @@ ___
 | `updated_at`      | datetime  | not null                  |
 * index on `product_id, unique: true`
 * `product_id` references `products`
+
+___
+### One to Many
+
+## `sizes`
+| column name       | data type | details                   |
+|-------------------|-----------|---------------------------|
+| `id`              | integer   | not null, primary key     |
+| `imperial`        | string    | not null, indexed, unique |
+| `metric`          | string    | not null                  |
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
+* index on `imperial, unique: true`
+
+## `categories`
+| column name       | data type | details                   |
+|-------------------|-----------|---------------------------|
+| `id`              | integer   | not null, primary key     |
+| `name`            | string    | not null, indexed, unique |
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
+* index on `name, unique: true`
+
+## `ingredients`
+| column name       | data type | details                   |
+|-------------------|-----------|---------------------------|
+| `id`              | integer   | not null, primary key     |
+| `name`            | string    | not null, indexed, unique |
+| `body`            | string    | not null                  |
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
+* index on `name, unique: true`
+
+## `tags`
+| column name       | data type | details                   |
+|-------------------|-----------|---------------------------|
+| `id`              | integer   | not null, primary key     |
+| `name`            | string    | not null, indexed, unique |
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
+* index on `name, unique: true`
+
+## `promotions`
+| column name       | data type | details                   |
+|-------------------|-----------|---------------------------|
+| `id`              | integer   | not null, primary key     |
+| `name`            | string    | not null, indexed, unique |
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
+* index on `name, unique: true`
 
 ___
 
@@ -155,6 +148,19 @@ ___
 * `product_id` references `products, unique: true`
 * `product_categories_id` references `product_categories`
 
+## `product-ingredients-join`
+| column name        | data type | details                                |
+|--------------------|-----------|----------------------------------------|
+| `id`               | integer   | not null, primary key                  |
+| `product_id`       | string    | not null, indexed, unique, foreign_key |
+| `product_ingredients_id` | string    | not null, indexed, foreign_key         |
+| `created_at`       | datetime  | not null                               |
+| `updated_at`       | datetime  | not null                               |
+* index on `product_id`
+* index on `product_ingredients_id`
+* `product_id` references `products, unique: true`
+* `product_ingredients_id` references `product_ingredients`
+
 ## `product-tags-join`
 | column name        | data type | details                                |
 |--------------------|-----------|----------------------------------------|
@@ -180,45 +186,6 @@ ___
 * index on `product_promotions_id`
 * `product_id` references `products, unique: true`
 * `product_promotions_id` references `product_promotions`
-
-## `product-descriptions-join`
-| column name        | data type | details                                |
-|--------------------|-----------|----------------------------------------|
-| `id`               | integer   | not null, primary key                  |
-| `product_id`       | string    | not null, indexed, unique, foreign_key |
-| `product_descriptions_id` | string    | not null, indexed, foreign_key         |
-| `created_at`       | datetime  | not null                               |
-| `updated_at`       | datetime  | not null                               |
-* index on `product_id`
-* index on `product_descriptions_id`
-* `product_id` references `products, unique: true`
-* `product_descriptions_id` references `product_descriptions`
-
-## `product-ingredients-join`
-| column name        | data type | details                                |
-|--------------------|-----------|----------------------------------------|
-| `id`               | integer   | not null, primary key                  |
-| `product_id`       | string    | not null, indexed, unique, foreign_key |
-| `product_ingredients_id` | string    | not null, indexed, foreign_key         |
-| `created_at`       | datetime  | not null                               |
-| `updated_at`       | datetime  | not null                               |
-* index on `product_id`
-* index on `product_ingredients_id`
-* `product_id` references `products, unique: true`
-* `product_ingredients_id` references `product_ingredients`
-
-## `product-directions-join`
-| column name        | data type | details                                |
-|--------------------|-----------|----------------------------------------|
-| `id`               | integer   | not null, primary key                  |
-| `product_id`       | string    | not null, indexed, unique, foreign_key |
-| `product_directions_id` | string    | not null, indexed, foreign_key         |
-| `created_at`       | datetime  | not null                               |
-| `updated_at`       | datetime  | not null                               |
-* index on `product_id`
-* index on `product_directions_id`
-* `product_id` references `products, unique: true`
-* `product_directions_id` references `product_directions`
 
 ___
 
@@ -266,6 +233,19 @@ ___
 | `updated_at`      | datetime  | not null                  |
 * index on `user_id`
 * index on `tracking_number, unique: true`
+
+## `order-product-join`
+| column name        | data type | details                                |
+|--------------------|-----------|----------------------------------------|
+| `id`               | integer   | not null, primary key                  |
+| `order_id`         | string    | not null, indexed, unique, foreign_key |
+| `product_id`       | string    | not null, indexed, foreign_key         |
+| `created_at`       | datetime  | not null                               |
+| `updated_at`       | datetime  | not null                               |
+* index on `product_id`
+* index on `order_id`
+* `product_id` references `products, unique: true`
+* `order_id` references `order`
 
 ___
 
