@@ -13,64 +13,53 @@
 * index on `email, unique: true`
 * index on `session_token, unique: true`
 
+## `addresses`
+| column name       | data type | details                   |
+|-------------------|-----------|---------------------------|
+| `id`              | integer   | not null, primary key     |
+| `user_id`         | string    | not null, indexed, unique, foreign_key|
+| `address_1`       | string    | not null                  |
+| `address_2`       | string    |                           |
+| `city`            | string    | not null                  |
+| `state`           | string    | not null                  |
+| `zip_code`        | string    | not null                  |
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
+* index on `email, unique: true`
+* index on `session_token, unique: true`
 ___
 
-
-##  `product-frames`
-| column name    | data type | details                   |
-|----------------|-----------|---------------------------|
-| `id`           | integer   | not null, primary key     |
-| `name`         | string    | not null, indexed, unique |
-| `tagline`      | text      | not null                  |
-| `created_at`   | datetime  | not null                  |
-| `updated_at`   | datetime  | not null                  |
-* index on `name, unique: true`
-* index on `category, unique: true`
 
 ##  `products`
 | column name    | data type | details                   |
 |----------------|-----------|---------------------------|
 | `id`           | integer   | not null, primary key     |
-|`product_frame_id`| string    | not null, indexed, unique, foreign_key|
-|`variation-type`| string    | not null                  |
-| `name`         | string    | not null                  |
-| `description`  | text      | not null                  |
-| `variations`   | blob      | not null                  |
+| `name`         | string    | not null, indexed, unique |
+| `tagline`      | string    | not null                  |
+| `description`  | blob      | not null                  |
+| `directions`   | blob      | not null                  |
 | `created_at`   | datetime  | not null                  |
 | `updated_at`   | datetime  | not null                  |
-* index on `product_frame_id, unique: true`
+* index on `name, unique: true`
 * index on `category, unique: true`
-* `product_frame_id` references `product_frames`
 
-___
-### One to One
-
-## `product-descriptions`
-| column name       | data type | details                   |
-|-------------------|-----------|---------------------------|
-| `id`              | integer   | not null, primary key     |
-| `product_id`      | string    | not null, indexed, unique, foreign_key|
-| `title`           | string    | not null                  |
-| `body`            | string    | not null                  |
-| `notes`           | string    | not null                  |
-| `created_at`      | datetime  | not null                  |
-| `updated_at`      | datetime  | not null                  |
+##  `product-variations`
+| column name    | data type | details                   |
+|----------------|-----------|---------------------------|
+| `id`           | integer   | not null, primary key     |
+|`product_id`    | string    | not null, indexed, unique, foreign_key|
+|`variation-type`| string    | not null                  |
+| `name`         | string    | not null                  |
+| `primary`      | boolean   | not null                  |
+| `stock`        | integer   | not null                  |
+| `created_at`   | datetime  | not null                  |
+| `updated_at`   | datetime  | not null                  |
 * index on `product_id, unique: true`
-* `product_id` references `products`
-
-## `product-directions`
-| column name       | data type | details                   |
-|-------------------|-----------|---------------------------|
-| `id`              | integer   | not null, primary key     |
-| `product_id`      | string    | not null, indexed, foreign_key|
-| `body`            | string    | not null                  |
-| `created_at`      | datetime  | not null                  |
-| `updated_at`      | datetime  | not null                  |
-* index on `product_id, unique: true`
+* index on `category, unique: true`
 * `product_id` references `products`
 
 ___
-### One to Many
+
 
 ## `sizes`
 | column name       | data type | details                   |
@@ -223,16 +212,19 @@ ___
 |-------------------|-----------|---------------------------|
 | `order_number`    | integer   | not null, primary key     |
 | `user_id`         | string    | not null, indexed, foreign_key|
-| `total`           | integer   | not null                  |
+| `total`           | float     | not null                  |
 | `tracking_number` | string    | not null, unique, indexed |
 | `status`          | string    | not null                  |
-| `address`         | string    | not null                  |
-| `billing`         | blob      | not null                  |
-| `products`        | blob      | not null                  |
+| `address_id`      | string    | not null, indexed, foreign_key|
+| `payment_id`      | string    | not null, indexed, foreign_key|
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
 * index on `user_id`
 * index on `tracking_number, unique: true`
+* index on `address_id`
+* index on `payment_id`
+* `address_id` references `address`
+* `payment_id` references `payment`
 
 ## `order-product-join`
 | column name        | data type | details                                |
