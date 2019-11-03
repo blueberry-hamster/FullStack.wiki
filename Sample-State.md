@@ -13,7 +13,8 @@
         name: 'Balm Dotcom',
         tagline: 'universal skin salve',
         description: 8,
-        directions: 8,
+        directions: 8
+      },
       2: {
         id: 2,
         promotion: 2,
