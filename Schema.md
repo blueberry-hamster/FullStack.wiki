@@ -58,6 +58,29 @@ ___
 * index on `category, unique: true`
 * `product_id` references `products`
 
+##  `product-description`
+| column name    | data type | details                   |
+|----------------|-----------|---------------------------|
+| `id`           | integer   | not null, primary key     |
+| `product_id`   | string    | not null, indexed, unique, foreign_key|
+| `title`        | string    | not null                  |
+| `body`         | string    | not null                  |
+| `notes`        | string    | not null                  |
+| `created_at`   | datetime  | not null                  |
+| `updated_at`   | datetime  | not null                  |
+* index on `product_id, unique: true`
+* `product_id` references `products`
+
+##  `product-instructions`
+| column name    | data type | details                   |
+|----------------|-----------|---------------------------|
+| `id`           | integer   | not null, primary key     |
+| `product_id`   | string    | not null, indexed, unique, foreign_key|
+| `steps`        | blob      | not null                  |
+| `created_at`   | datetime  | not null                  |
+| `updated_at`   | datetime  | not null                  |
+* index on `product_id, unique: true`
+* `product_id` references `products`
 ___
 
 
