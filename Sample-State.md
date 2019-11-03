@@ -60,68 +60,6 @@
         stock: 287,
       }
     },
-    productAttributes: {
-      sizes: {
-        2: {
-          id: 2,
-          imperial: '0.5 fl oz',
-          metric: '15 ml '
-        }
-      },
-      categories: {
-        1: {
-          id: 1,
-          name: 'skincare'
-        },
-        2: {
-          id: 2,
-          name: 'makeup'
-        }
-      },
-      ingredients: {
-        4: {
-          id: 4,
-          name: 'Beeswax',
-          body: 'A natural emollient which acts as a protective barrier.'
-        }
-      },
-      tags: {
-        12: {
-          id: 12,
-          name: 'Soothing'
-        },
-        13: {
-          id: 13,
-          name: 'conditioning'
-        }
-      },
-      promotions: {
-        1: {
-          id: 1,
-          name: 'Top Rated'
-        }
-      }
-    },
-    productJoinTables: {
-      productSizesJoin: {
-        3: {
-          productId: 1,
-          productCategoriesId: 2
-        }
-      },
-      productCategoriesJoin: {
-        
-      },
-      productIngredientsJoin: {
-
-      },
-      productTagsJoin: {
-
-      },
-      productPromotionsJoin: {
-
-      }
-    },
     users: {
       11: {
         id: 11,
