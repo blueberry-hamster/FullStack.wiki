@@ -13,20 +13,6 @@
 * index on `email, unique: true`
 * index on `session_token, unique: true`
 
-## `addresses`
-| column name       | data type | details                   |
-|-------------------|-----------|---------------------------|
-| `id`              | integer   | not null, primary key     |
-| `user_id`         | string    | not null, indexed, unique, foreign_key|
-| `address_1`       | string    | not null                  |
-| `address_2`       | string    |                           |
-| `city`            | string    | not null                  |
-| `state`           | string    | not null                  |
-| `zip_code`        | string    | not null                  |
-| `created_at`      | datetime  | not null                  |
-| `updated_at`      | datetime  | not null                  |
-* index on `email, unique: true`
-* index on `session_token, unique: true`
 ___
 
 
@@ -36,8 +22,6 @@ ___
 | `id`           | integer   | not null, primary key     |
 | `name`         | string    | not null, indexed, unique |
 | `tagline`      | string    | not null                  |
-| `description`  | blob      | not null                  |
-| `directions`   | blob      | not null                  |
 | `created_at`   | datetime  | not null                  |
 | `updated_at`   | datetime  | not null                  |
 * index on `name, unique: true`
