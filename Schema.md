@@ -22,8 +22,6 @@ ___
 | `id`           | integer   | not null, primary key     |
 | `name`         | string    | not null, indexed, unique |
 | `tagline`      | string    | not null                  |
-| `description`  | blob      | not null                  |
-| `directions`   | blob      | not null                  |
 | `created_at`   | datetime  | not null                  |
 | `updated_at`   | datetime  | not null                  |
 * index on `name, unique: true`
