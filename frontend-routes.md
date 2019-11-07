@@ -20,7 +20,7 @@ Our components are organized as follows:
 * `/products/:productName`
     * `ProductShow`
 
-* `/category/:categoryName`
+* `/category/:category`
     * `CategoryShow`
 
 * `/new_checkout`
