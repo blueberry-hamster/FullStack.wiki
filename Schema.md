@@ -114,13 +114,13 @@ ___
 |--------------------|-----------|----------------------------------------|
 | `id`               | integer   | not null, primary key                  |
 | `product_id`       | string    | not null, indexed, unique, foreign_key |
-| `sizes_id`         | string    | not null, indexed, foreign_key         |
+| `size_id`         | string    | not null, indexed, foreign_key         |
 | `created_at`       | datetime  | not null                               |
 | `updated_at`       | datetime  | not null                               |
 * index on `product_id`
-* index on `sizes_id`
+* index on `size_id`
 * `product_id` references `products, unique: true`
-* `sizes_id` references `sizes`
+* `size_id` references `sizes`
 
 ## `product-categories`
 | column name        | data type | details                                |
