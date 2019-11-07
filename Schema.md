@@ -22,6 +22,7 @@ ___
 | `id`           | integer   | not null, primary key     |
 | `name`         | string    | not null, indexed, unique |
 | `tagline`      | string    | not null                  |
+| `price`        | integer   | not null                  |
 | `created_at`   | datetime  | not null                  |
 | `updated_at`   | datetime  | not null                  |
 * index on `name, unique: true`
@@ -39,7 +40,6 @@ ___
 | `created_at`   | datetime  | not null                  |
 | `updated_at`   | datetime  | not null                  |
 * index on `product_id, unique: true`
-* index on `category`
 * `product_id` references `products`
 
 ##  `description`
