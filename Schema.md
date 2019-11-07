@@ -106,15 +106,6 @@ ___
 | `updated_at`      | datetime  | not null                  |
 * index on `name, unique: true`
 
-## `promotions`
-| column name       | data type | details                   |
-|-------------------|-----------|---------------------------|
-| `id`              | integer   | not null, primary key     |
-| `name`            | string    | not null, indexed, unique |
-| `created_at`      | datetime  | not null                  |
-| `updated_at`      | datetime  | not null                  |
-* index on `name, unique: true`
-
 ___
 
 
@@ -169,19 +160,6 @@ ___
 * index on `product_tags_id`
 * `product_id` references `products, unique: true`
 * `product_tags_id` references `product_tags`
-
-## `product-promotions`
-| column name        | data type | details                                |
-|--------------------|-----------|----------------------------------------|
-| `id`               | integer   | not null, primary key                  |
-| `product_id`       | string    | not null, indexed, unique, foreign_key |
-| `product_promotions_id` | string    | not null, indexed, foreign_key         |
-| `created_at`       | datetime  | not null                               |
-| `updated_at`       | datetime  | not null                               |
-* index on `product_id`
-* index on `product_promotions_id`
-* `product_id` references `products, unique: true`
-* `product_promotions_id` references `product_promotions`
 
 ___
 
