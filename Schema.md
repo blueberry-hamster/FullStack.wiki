@@ -39,7 +39,7 @@ ___
 | `created_at`   | datetime  | not null                  |
 | `updated_at`   | datetime  | not null                  |
 * index on `product_id, unique: true`
-* index on `category, unique: true`
+* index on `category`
 * `product_id` references `products`
 
 ##  `description`
