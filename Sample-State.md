@@ -154,10 +154,11 @@
     1253: {
       orderNumber: 1253,
       userId: 12,
+      products: [1, 2],
       total: 35.26,
       trackingNumber: '1Z6V80600307079065',
       status: 'complete',
-      addressId: 12,
+      address: 'asdfas',
       paymentId: 321,
       date: '12 Nov 2020' 
     }
