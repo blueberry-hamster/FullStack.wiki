@@ -114,7 +114,7 @@ ___
 |--------------------|-----------|----------------------------------------|
 | `id`               | integer   | not null, primary key                  |
 | `product_id`       | string    | not null, indexed, unique, foreign_key |
-| `sizes_id` | string    | not null, indexed, foreign_key         |
+| `sizes_id`         | string    | not null, indexed, foreign_key         |
 | `created_at`       | datetime  | not null                               |
 | `updated_at`       | datetime  | not null                               |
 * index on `product_id`
@@ -127,39 +127,39 @@ ___
 |--------------------|-----------|----------------------------------------|
 | `id`               | integer   | not null, primary key                  |
 | `product_id`       | string    | not null, indexed, unique, foreign_key |
-| `categories_id` | string    | not null, indexed, foreign_key         |
+| `category_id`      | string    | not null, indexed, foreign_key         |
 | `created_at`       | datetime  | not null                               |
 | `updated_at`       | datetime  | not null                               |
 * index on `product_id`
-* index on `categories_id`
+* index on `category_id`
 * `product_id` references `products, unique: true`
-* `categories_id` references `categories`
+* `category_id` references `categories`
 
 ## `product-ingredients`
 | column name        | data type | details                                |
 |--------------------|-----------|----------------------------------------|
 | `id`               | integer   | not null, primary key                  |
 | `product_id`       | string    | not null, indexed, unique, foreign_key |
-| `ingredients_id` | string    | not null, indexed, foreign_key         |
+| `ingredient_id`    | string    | not null, indexed, foreign_key         |
 | `created_at`       | datetime  | not null                               |
 | `updated_at`       | datetime  | not null                               |
 * index on `product_id`
-* index on `ingredients_id`
+* index on `ingredient_id`
 * `product_id` references `products, unique: true`
-* `ingredients_id` references `ingredients`
+* `ingredient_id` references `ingredients`
 
 ## `product-tags`
 | column name        | data type | details                                |
 |--------------------|-----------|----------------------------------------|
 | `id`               | integer   | not null, primary key                  |
 | `product_id`       | string    | not null, indexed, unique, foreign_key |
-| `tags_id`  | string    | not null, indexed, foreign_key         |
+| `tag_id`           | string    | not null, indexed, foreign_key         |
 | `created_at`       | datetime  | not null                               |
 | `updated_at`       | datetime  | not null                               |
 * index on `product_id`
-* index on `tags_id`
+* index on `tag_id`
 * `product_id` references `products, unique: true`
-* `tags_id` references `tags`
+* `tag_id` references `tags`
 
 ___
 
