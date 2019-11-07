@@ -32,7 +32,7 @@ ___
 |----------------|-----------|---------------------------|
 | `id`           | integer   | not null, primary key     |
 |`product_id`    | string    | not null, indexed, unique, foreign_key|
-|`variation-type`| string    | not null                  |
+|`variation_type`| string    | not null                  |
 | `name`         | string    | not null                  |
 | `primary`      | boolean   | not null                  |
 | `stock`        | integer   | not null                  |
