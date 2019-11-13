@@ -1,4 +1,4 @@
-Welcome to the Glossier-demo wiki!
+Welcome to the Glossier-demo wiki! This is a dupe of a beautiful Ecommerce site. Check out the wiki for design information.
 
 [Glossier-demo Live](https://glossier-demo.herokuapp.com/)
 
