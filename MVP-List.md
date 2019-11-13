@@ -32,6 +32,9 @@ Glossier-demo is a copy of a beautiful, sleek, and functional Ecommerce site. It
 * Users can make/remove/edit comments
 * There are reviews on a product page
 
+### 8. Production README  _(0.5 days)_
+* Create production README for app on Github
+
 
 
 
