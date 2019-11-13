@@ -1,6 +1,6 @@
 # MVP List
 
-Glossier is a beautiful, sleek, and functional ecommerce site.
+Glossier-demo is a copy of a beautiful, sleek, and functional Ecommerce site. It has features such as user-auth, viewing products, sorting products, adding/removing items from the cart, and creating orders.
 
 ### 1. Hosting on Heroku
 
