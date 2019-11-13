@@ -18,7 +18,7 @@
     product: {
       'Milky Jelly Cleanser': {
       category: {id: 1, name: "Skincare"},
-      description: {id: 1, product_id: 1, title: "Everything a cleanser should be.", what_it_is: "A gentle-yet-effective creamy gel face wash for all skin types", why_its_special: Array(3), …},
+      description: {id: 1, productId: 1, title: "Everything a cleanser should be.", whatItIs: "A gentle-yet-effective creamy gel face wash for all skin types", whyItsSpecial: Array(3), …},
       id: 1,
       ingredients: [],
       instruction: [],
@@ -33,7 +33,7 @@
       4: {
         id: 4,
         productId: 1,
-        variationType: balm flavors,
+        variationType: 'balm flavors',
         name: 'Rose',
         primary: false,
         stock: 368,
@@ -41,7 +41,7 @@
       5: {
         id: 5,
         productId: 1,
-        variationType: balm flavors,
+        variationType: 'balm flavors',
         name: 'Cherry',
         primary: false,
         stock: 287,
@@ -59,9 +59,9 @@
     },
     productCategories: {
       1: {
-        category_id: 1,
+        categoryId: 1,
         id: 1,
-        product_id: 1
+        productId: 1
       }
     },
     users: {
@@ -81,17 +81,17 @@
     carts: {
       10: {
         cartId: 11,
-        user_Id: 1,
+        userId: 1,
         products: [23, 12, 2]
       },
       11: {
         cartId: 11,
-        user_Id: 14,
+        userId: 14,
         products: [1, 2]
       },
       12: {
         cartId: 12,
-        user_Id: 3,
+        userId: 3,
         products: [2]
       },
     }
