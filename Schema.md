@@ -175,19 +175,19 @@ ___
 * index on `user_id, unique: true`
 * `author_id` references `users`
 
-## `carts-products`
+## `cart-items`
 | column name       | data type | details                   |
 |-------------------|-----------|---------------------------|
 | `id`              | integer   | not null, primary key     |
-| `user_id`         | string    | not null, indexed, foreign_key|
+| `product_id`      | string    | not null, indexed, foreign_key| * will eventually be the product variation
 | `cart_id`         | string    | not null, indexed, foreign_key|
+| `quantity  `      | integer   | not null                  |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
-* index on `user_id`
+* index on `product_id`
 * index on `cart_id`
-* `user_id` references `user`
-* `cart_id` references `carts`
 * `product_id` references `products`
+* `cart_id` references `carts`
 
 
 ___
